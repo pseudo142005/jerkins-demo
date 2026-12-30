@@ -6,9 +6,15 @@ pipeline {
     }
 
     stages {
-        stage('Welcome') {
+        stage('Build image') {
             steps {
-                echo 'Jenkins noticed a repository change auto build'
+                sh 'docker build --tag jenkins-demo:$BUILD_NUMBER .'
+            }
+        }
+
+        stage('Check image') {
+            steps {
+                sh 'docker image inspect jenkins-demo:$BUILD_NUMBER'
             }
         }
     }
