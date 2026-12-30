@@ -1,17 +1,14 @@
 pipeline {
     agent any
 
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
+
     stages {
         stage('Welcome') {
             steps {
-                echo 'Jenkins loaded this Pipeline from Git'
-            }
-        }
-
-        stage('Verify') {
-            steps {
-                sh 'git --version'
-                sh 'java -version'
+                echo 'Jenkins noticed a repository change'
             }
         }
     }
