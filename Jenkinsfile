@@ -6,15 +6,19 @@ pipeline {
     }
 
     stages {
-        stage('Build image') {
+        stage('Build and push image') {
             steps {
-                sh 'docker build --tag jenkins-demo:$BUILD_NUMBER .'
-            }
-        }
-
-        stage('Check image') {
-            steps {
-                sh 'docker image inspect jenkins-demo:$BUILD_NUMBER'
+                script {
+                    docker.withRegistry(
+                        'https://index.docker.io/v1/',
+                        'dockerhub-creds'
+                    ) {
+                        def image = docker.build(
+                            'pseudo14/jenkins-demo:' + env.BUILD_NUMBER
+                        )
+                        image.push()
+                    }
+                }
             }
         }
     }
